@@ -20,7 +20,11 @@ This is needed to ensure ember's routing works correctly on a Visualforce page.
 
 **NOTE: If you have an existing ember cli project, you should be able to change this one line to get it working in a visualforce page as well.**
 
-Now run `ember serve` to get this app up and running on ember's default port (which is most likely 4200). Now leave this terminal window running off to the side.
+Now run `ember serve` to get this app up and running on ember's default port (which is most likely 4200):
+
+![New visualforce page just created](https://raw.githubusercontent.com/nerdybeast/simple-vf-cli/master/images/welcome-page-local.PNG)
+
+Now leave this terminal window running off to the side.
 
 ### Simple VF Setup
 
@@ -99,3 +103,7 @@ Now that you have:
 * A terminal with the simple-vf tunnel running
 
 You can navigate to the visualforce page you just created and you should see the ember app displayed!
+
+**NOTE: Ignore the missing "Under construction" image, this is a problem with ember's welcome page only and won't effect your development of this app.**
+
+![Your ember app running in Salesforce](https://raw.githubusercontent.com/nerdybeast/simple-vf-cli/master/images/welcome-page-remote.PNG)
