@@ -92,3 +92,10 @@ We now need to update the script & style tags on the visualforce page to point t
 
 **NOTE: We have not yet updated the script & style tags that point to a static resource because we have not deployed this app yet so this static resource does not exist yet.**
 
+### Viewing the app!
+
+Now that you have:
+* A terminal with the ember application running
+* A terminal with the simple-vf tunnel running
+
+You can navigate to the visualforce page you just created and you should see the ember app displayed!
