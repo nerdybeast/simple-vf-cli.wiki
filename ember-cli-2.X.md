@@ -107,3 +107,41 @@ You can navigate to the visualforce page you just created and you should see the
 **NOTE: Ignore the missing "Under construction" image, this is a problem with ember's welcome page only and won't effect your development of this app.**
 
 ![Your ember app running in Salesforce](https://raw.githubusercontent.com/nerdybeast/simple-vf-cli/master/images/welcome-page-remote.PNG)
+
+### Deploying this app
+
+In the terminal where the simple-vf tunnel is running, hit enter to stop the tunnel and disable development mode on that visualforce page.
+
+**NOTE: You want to always be sure to stop the simple vf tunnel in this way, simply closing the terminal window will fail to turn off development mode for the visualforce page. You can fix this by either starting the tunnel again for the same page and then stopping it appropriately.**
+
+Now execute the `deploy` command:
+
+```
+svf deploy
+```
+
+This will zip up the ember app and deploy it as a static resource to your Salesforce org.  Next we need to fix the other script & style tags on the visualforce page that point to this static resource.
+
+Simply uncomment the commented-out tags and fix their path to match the ones we previously added, example:
+
+```
+Change this line:
+<!--<link href="{!URLFOR($Resource.Tickets, '/path/to/your/static/resource/stylesheet.css')}"></link>-->
+
+to:
+<link href="{!URLFOR($Resource.Tickets, '/assets/vendor.css')}"></link>
+<link href="{!URLFOR($Resource.Tickets, '/assets/tickets.css')}"></link>
+
+and then change this line:
+<!--<script src="{!URLFOR($Resource.Tickets, '/path/to/your/static/resource/script.js')}"></script>-->
+
+to: 
+<script src="{!URLFOR($Resource.Tickets, '/assets/vendor.js')}"></script>
+<script src="{!URLFOR($Resource.Tickets, '/assets/tickets.js')}"></script>
+```
+
+**NOTE: Remember to change `tickets` to your app's name.**
+
+Now your visualforce page should look like:
+
+![All meta, script, & style tags updated](https://raw.githubusercontent.com/nerdybeast/simple-vf-cli/master/images/all-tags-updated.PNG)
